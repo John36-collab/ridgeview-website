@@ -827,6 +827,12 @@ form.addEventListener('submit', function (e) {
     headers: { Accept: 'application/json' }
   }).then(function (res) {
     if (res.ok) {
+      if (typeof window.ridgeviewTrack === 'function') {
+        window.ridgeviewTrack('application_submission_success', {
+          form_name: 'careers_role_application',
+          role: form.querySelector('[name="role"]') ? form.querySelector('[name="role"]').value : 'role_unspecified'
+        });
+      }
       form.reset();
       body.hidden = true;
       done.hidden = false;
